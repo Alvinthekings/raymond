@@ -16,7 +16,7 @@ export const getEventsForCalendar = async () => {
   }
 };
 
-export const BASE_URL = "http://192.168.254.112:8000/api"; // Update this with your Laravel API URL
+export const BASE_URL = "http://192.168.0.87:8000/api"; // Update this with your Laravel API URL
 
 // API Configuration
 export const API_CONFIG = {

@@ -143,10 +143,12 @@ export default function EventCalendar() {
   }
 
   Object.keys(eventsByDate).forEach((eventDate) => {
-    markedDates[eventDate] = {
-      selected: true,
-      selectedColor: '#3498db',
-    };
+    if (Array.isArray(eventsByDate[eventDate]) && eventsByDate[eventDate].length > 0) {
+      markedDates[eventDate] = {
+        selected: true,
+        selectedColor: '#3498db',
+      };
+    }
   });
 
   return (
@@ -206,13 +208,8 @@ export default function EventCalendar() {
               {Array.isArray(modalEvents) && modalEvents.length > 0 ? (
                 modalEvents.map((event, idx) => (
                   <View key={event?.id || idx} style={styles.modalCard}>
-                    <Text style={styles.modalType}>Event Type: {event?.category || 'N/A'}</Text>
-                    <Text style={styles.modalTitle}>Event Title: "{event?.name || ''}"</Text>
-                    <Text style={styles.modalTime}>Time: {event?.time || 'N/A'}</Text>
-                    <Text style={styles.modalLocation}>Location: {event?.location || 'N/A'}</Text>
-                    {event?.description && (
-                      <Text style={styles.modalDescription}>{event.description}</Text>
-                    )}
+                    <Text style={styles.modalTitle}>{event?.title || ''}</Text>
+                    <Text style={styles.modalTime}>Start: {event?.start_at ? String(event.start_at) : 'N/A'}</Text>
                     <Pressable
                       style={styles.registerButton}
                       onPress={() => {
